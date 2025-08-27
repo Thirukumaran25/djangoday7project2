@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uploaded Resumes</title>
+</head>
+<body>
+    <h1>Uploaded Resumes</h1>
+    <ul>
+    {% for resume in resumes %}
+        <li>
+            <strong>{{ resume.name }}</strong> ({{ resume.email }})
+            {% if resume.file %}
+                - <a href="{{ resume.file.url }}" download>Download Resume</a>
+            {% else %}
+                - No file uploaded.
+            {% endif %}
+        </li>
+    {% endfor %}
+    </ul>
+    <br>
+    <a href="{% url 'uploadresume' %}">Upload another resume</a>
+</body>
+</html>
